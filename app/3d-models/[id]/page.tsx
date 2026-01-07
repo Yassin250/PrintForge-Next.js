@@ -1,0 +1,65 @@
+import type { ModelDetailPageProps } from "@/app/types"
+import { getModelById } from "@/app/lib/models";
+import Image from "next/image";
+import Pill from "@/app/components/Pill";
+import { FaRegHeart } from "react-icons/fa6";
+
+
+
+export default async function ModelDetailPage({ params }: ModelDetailPageProps) {
+  const { id } = await params
+  const model = await getModelById(id)
+
+  
+  return (
+
+     <div className="container max-w-6xl px-4 py-8 mx-auto">
+      <article className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        
+        {/* Image Section */}
+        <figure className="relative overflow-hidden rounded-lg shadow-lg aspect-square">
+          <Image
+            src="/placeholder.png"
+            alt={`3D model of ${model.name}`}
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
+        </figure>
+
+        {/* Content Section */}
+        <section className="flex flex-col justify-center h-full">
+          
+          {/* Likes */}
+          <div
+            className="flex items-center mb-2 text-2xl text-gray-600"
+            aria-label={`${model.likes} likes`}
+          >
+            <FaRegHeart className="w-5 h-5 mr-2 text-gray-400" aria-hidden="true" />
+            <span className="font-light">{model.likes}</span>
+          </div>
+
+          {/* Model Name */}
+          <h1 className="mb-6 text-4xl font-bold">{model.name}</h1>
+
+          {/* Category */}
+          <Pill className="mb-6 w-fit">{model.category}</Pill>
+
+          {/* Description */}
+          <div className="mb-6 prose prose-lg max-w-none">
+            <p className="leading-relaxed text-gray-700">{model.description}</p>
+          </div>
+
+          {/* Date Added */}
+          <footer className="text-sm text-gray-500">
+            <time dateTime={model.dateAdded}>
+              Added on {new Date(model.dateAdded).toLocaleDateString()}
+            </time>
+          </footer>
+        </section>
+      </article>
+    </div>
+    
+
+  ) 
+}
